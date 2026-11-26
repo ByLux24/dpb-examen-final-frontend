@@ -11,9 +11,13 @@ export function LoginPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    setLoading(true);
+    if(!email.trim() || !password)
+    {setError("Complete todos los campos") 
+      return;
+    }
 
     try {
+      setLoading(true);
       await login({ email, password });
       alert("Login exitoso");
     } catch (err) {

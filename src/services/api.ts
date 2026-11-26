@@ -10,10 +10,9 @@ api.interceptors.request.use(
 if (token && config.headers) {
 config.headers.Authorization = `Bearer ${token}`;}
 return config;},
-(error: AxiosError) => {
-return Promise.reject(error);});
-api.interceptors.response.use(
-(response: any) => response,
+(error: AxiosError) => {return Promise.reject(error);});
+api.interceptors.response.use((response: any) => response,
+
 (error: AxiosError<ApiError>) => {
 
 if (error.response?.status === 401) {
